@@ -10,20 +10,20 @@ public class task5 {
         Scanner scanner = new Scanner(System.in);
         System.out.println("Функция нахождения скорости");
         System.out.print("Введите время: ");
-        double imp_time = scanner.nextDouble();
+        double impTime = scanner.nextDouble();
         System.out.print("Введите расстояние: ");
-        double imp_distance = scanner.nextDouble();
+        double impDistance = scanner.nextDouble();
 
-        while (imp_distance <= 0) {
+        while (impDistance <= 0) {
             System.out.println("Расстояние не может быть отрицательным! Введите новое расстояние:");
-            imp_distance = scanner.nextDouble();
+            impDistance = scanner.nextDouble();
         }
 
-        while (imp_time <= 0) {
+        while (impTime <= 0) {
             System.out.println("Время не может быть отрицательным! Введите новое время:");
-            imp_time = scanner.nextDouble();
+            impTime = scanner.nextDouble();
         }
-        double speed = imp_distance / imp_time;
+        double speed = impDistance / impTime;
 
         System.out.print(speed);
     }

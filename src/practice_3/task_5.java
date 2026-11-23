@@ -14,7 +14,7 @@ public class task_5 {
 
             double value = scanner.nextDouble();
 
-            if (value > 0 && Double.isFinite(value)) {
+            if (value > 0) {
                 return value;
             }
 
@@ -35,7 +35,7 @@ public class task_5 {
     }
 
     public static void outputData(double[] data) {
-        System.out.println("Скорость: " + data[2]);
+        System.out.printf("Скорость: %.4f", data[2]);
     }
 
     public static void main(String[] args) {

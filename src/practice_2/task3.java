@@ -5,7 +5,7 @@ void main() {
     int n = scanner.nextInt();
 
     while (n <= 1) {
-        System.out.println("N должно быть строго больше 1.");
+        System.out.println("N должно быть строго больше 1");
         n = scanner.nextInt();
     }
 
