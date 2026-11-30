@@ -20,9 +20,9 @@ public class task_2 {
 }
 
 abstract class Payment {
-    private double amount;
-    private LocalDate date;
-    private String purpose;
+    private final double amount;
+    private final LocalDate date;
+    private final String purpose;
 
     public Payment(double amount, LocalDate date, String purpose) {
         this.amount = amount;
@@ -45,20 +45,10 @@ abstract class Payment {
     }
 
     @Override
-    public boolean equals(Object other) {
-        if (this == other) {
-            return true;
-        }
-
-        if (other == null || getClass() != other.getClass()) {
-            return false;
-        }
-
-        Payment payment = (Payment) other;
-        boolean sameAmount = Double.compare(amount, payment.amount) == 0;
-        boolean sameDate = Objects.equals(date, payment.date);
-        boolean samePurpose = Objects.equals(purpose, payment.purpose);
-        return sameAmount && sameDate && samePurpose;
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        Payment payment = (Payment) o;
+        return Double.compare(amount, payment.amount) == 0 && Objects.equals(date, payment.date) && Objects.equals(purpose, payment.purpose);
     }
 
     @Override

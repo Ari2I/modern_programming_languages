@@ -1,12 +1,12 @@
 package practice_4;
 
-public class task_1 {
-    private double x1;
-    private double y1;
-    private double x2;
-    private double y2;
+public class Vector2D {
+    private final double x1;
+    private final double y1;
+    private final double x2;
+    private final double y2;
 
-    public task_1(double x1, double y1, double x2, double y2) {
+    public Vector2D(double x1, double y1, double x2, double y2) {
         this.x1 = x1;
         this.y1 = y1;
         this.x2 = x2;
@@ -21,22 +21,22 @@ public class task_1 {
         return y2 - y1;
     }
 
-    public task_1 add(task_1 other) {
+    public Vector2D add(Vector2D other) {
         double dx = getDx() + other.getDx();
         double dy = getDy() + other.getDy();
-        return new task_1(x1, y1, x1 + dx, y1 + dy);
+        return new Vector2D(x1, y1, x1 + dx, y1 + dy);
     }
 
-    public double dot(task_1 other) {
+    public double dot(Vector2D other) {
         double productX = getDx() * other.getDx();
         double productY = getDy() * other.getDy();
         return productX + productY;
     }
 
-    public task_1 multiply(double number) {
+    public Vector2D multiply(double number) {
         double dx = getDx() * number;
         double dy = getDy() * number;
-        return new task_1(x1, y1, x1 + dx, y1 + dy);
+        return new Vector2D(x1, y1, x1 + dx, y1 + dy);
     }
 
     public double length() {
@@ -51,12 +51,12 @@ public class task_1 {
     }
 
     public static void main(String[] args) {
-        task_1 a = new task_1(1, 2, 4, 6);
-        task_1 b = new task_1(5, 1, 7, 4);
+        Vector2D a = new Vector2D(1, 2, 4, 6);
+        Vector2D b = new Vector2D(5, 1, 7, 4);
 
-        task_1 sum = a.add(b);
+        Vector2D sum = a.add(b);
         double dotProduct = a.dot(b);
-        task_1 doubled = a.multiply(2);
+        Vector2D doubled = a.multiply(2);
         double length = a.length();
 
         System.out.println("a = " + a);
